@@ -77,7 +77,7 @@ func Path() (string, error) {
 // error. The result is validated and Root is expanded to an absolute path.
 func Load(path string) (Config, error) {
 	cfg := Default()
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(filepath.Clean(path))
 	switch {
 	case errors.Is(err, os.ErrNotExist):
 	case err != nil:
